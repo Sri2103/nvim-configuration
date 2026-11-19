@@ -12,7 +12,7 @@ vim.opt.autoindent = true
 vim.opt.smartindent = true
 vim.opt.wrap = true
 
-vim.opt.formatoptions:append("tc")
+vim.opt.formatoptions:append("t")
 vim.opt.linebreak = true
 vim.opt.breakindent = true
 vim.opt.showbreak = "↪ "
@@ -47,6 +47,8 @@ vim.opt.hlsearch = true
 vim.opt.mouse = "a"
 vim.g.editorconfig = true
 
+vim.opt.fileencoding = "utf-8"
+vim.opt.bomb = false
 -- folding
 -- vim.opt.foldmethod = "expr"
 -- vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"

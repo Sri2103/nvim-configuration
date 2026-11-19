@@ -105,6 +105,8 @@ return {
 		vim.lsp.config("gopls", {
 			settings = {
 				gopls = {
+					gofumpt = false,
+					staticcheck = true,
 					hints = {
 						assignVariableTypes = true,
 						compositeLiteralFields = true,
@@ -121,6 +123,22 @@ return {
 
 		vim.lsp.enable("gopls")
 
+		-- vim.lsp.config("golangci_lint_ls", {
+		-- 	cmd = { "golangci-lint-langserver" },
+		-- 	root_markers = { ".git", "go.mod" },
+		-- 	init_options = {
+		-- 		command = {
+		-- 			"golangci-lint",
+		-- 			"run",
+		-- 			"--output.json.path=stdout",
+		-- 			"--show-stats=false",
+		-- 			"--issues-exit-code=0",
+		-- 		},
+		-- 	},
+		-- })
+		--
+		-- vim.lsp.enable("golangci_lint_ls")
+		--
 		vim.lsp.config("mermaid", {
 			cmd = { "mermaid-language-server", "--stdio" },
 			filetypes = { "mermaid" },
@@ -158,43 +176,6 @@ return {
 			vim.notify("Inlay hints " .. status, vim.log.levels.INFO)
 		end, { desc = "Toggle LSP inlay hints for the current buffer" })
 
-		-- local opts = {}
-		-- opts.desc = "Show LSP references"
-		-- vim.keymap.set("n", "gR", "<cmd>FzfLua lsp_references<CR>", opts)
-		--
-		-- opts.desc = "Go to declaration"
-		-- vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-		--
-		-- opts.desc = "Show LSP definitions"
-		-- vim.keymap.set("n", "gd", "<cmd>FzfLua lsp_definitions<CR>", opts)
-		--
-		-- opts.desc = "Show LSP implementations"
-		-- vim.keymap.set("n", "gi", "<cmd>FzfLua lsp_implementations<CR>", opts)
-		--
-		-- opts.desc = "Show LSP type definitions"
-		-- vim.keymap.set("n", "gt", "<cmd>FzfLua lsp_type_definitions<CR>", opts)
-		--
-		-- opts.desc = "See available code actions"
-		-- vim.keymap.set({ "n", "v" }, "<leader>vca", vim.lsp.buf.code_action, opts)
-		--
-		-- opts.desc = "Smart rename"
-		-- vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-		--
-		-- opts.desc = "Show buffer diagnostics"
-		-- vim.keymap.set("n", "<leader>D", "<cmd>FzfLua diagnostics_document<CR>", opts)
-		--
-		-- opts.desc = "Show line diagnostics"
-		-- vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
-		--
-		-- opts.desc = "Show documentation for what is under cursor"
-		-- vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-		--
-		-- opts.desc = "Restart LSP"
-		-- vim.keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts)
-		--
-		-- opts.desc = "Lsp signature help"
-		-- vim.keymap.set("i", "<C-h>", vim.lsp.buf.signature_help, opts)
-		--
 		vim.api.nvim_create_autocmd("LspAttach", {
 			group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 			callback = function(ev)
@@ -206,6 +187,12 @@ return {
 				if client and client.server_capabilities.inlayHintProvider then
 					vim.lsp.inlay_hint.enable(true, { bufnr = ev.buf })
 				end
+
+				-- setting to see if formatting possible for lsp capabilities
+
+				--client.server_capabilities.documentFormattingProvider = false
+				--client.server_capabilities.documentRangeFormattingProvider = false
+				--
 				-- Keymaps
 				opts.desc = "Show LSP references"
 				vim.keymap.set("n", "gR", "<cmd>FzfLua lsp_references<CR>", opts)

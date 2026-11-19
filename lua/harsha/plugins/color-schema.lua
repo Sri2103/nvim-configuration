@@ -52,6 +52,84 @@ return {
 		-- end,
 	},
 	{
+		"bluz71/vim-moonfly-colors",
+		name = "moonfly",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			vim.cmd.colorscheme("moonfly")
+		end,
+	},
+	{
+		"vague2k/vague.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("vague").setup({
+				transparent = false,
+			})
+			vim.cmd.colorscheme("vague")
+		end,
+	},
+
+	{
+		"EdenEast/nightfox.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("nightfox").setup({
+				options = {
+					transparent = false,
+				},
+			})
+			-- Options: nightfox, dayfox, dawnfox, duskfox, nordfox, terafox, carbonfox
+			vim.cmd.colorscheme("carbonfox")
+		end,
+	},
+	{
+		"savq/melange-nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			vim.opt.termguicolors = true
+			vim.cmd.colorscheme("melange")
+		end,
+	},
+	{
+		"ellisonleao/gruvbox.nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("gruvbox").setup({
+				contrast = "hard", -- hard, soft, or empty string
+			})
+			vim.cmd.colorscheme("gruvbox")
+		end,
+	},
+	{
+		"neanias/everforest-nvim",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("everforest").setup({
+				background = "medium", -- soft, medium, hard
+			})
+			vim.cmd.colorscheme("everforest")
+		end,
+	},
+	{
+		"rose-pine/neovim",
+		name = "rose-pine",
+		lazy = false,
+		priority = 1000,
+		config = function()
+			require("rose-pine").setup({
+				variant = "main", -- auto, main, moon, dawn
+			})
+			vim.cmd.colorscheme("rose-pine")
+		end,
+	},
+	{
 		"propet/colorscheme-persist.nvim",
 		lazy = false, -- Required: Load on startup to set the colorscheme
 		config = true, -- Required: call setup() function
