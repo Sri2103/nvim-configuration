@@ -22,7 +22,7 @@ return {
 			sh = { "shellcheck" },
 			json = { "jsonlint" },
 			yaml = { "yamllint" },
-			markdown = { "markdownlint" },
+			markdown = { "markdownlint-cli2" },
 			dockerfile = { "hadolint" },
 		}
 
@@ -83,6 +83,13 @@ return {
 				end
 				return nil
 			end)
+		end
+
+		if lint.linters["markdownlint-cli2"] then
+			local markdownlint_args = require("harsha.tools.markdownlint_config")
+
+			local md_linter = lint.linters["markdownlint-cli2"]
+			md_linter.args = vim.list_extend(vim.deepcopy(md_linter.args or {}), markdownlint_args)
 		end
 
 		local lint_augroup = vim.api.nvim_create_augroup("linting_on_save", { clear = true })

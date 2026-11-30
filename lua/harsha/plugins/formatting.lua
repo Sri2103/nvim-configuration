@@ -45,7 +45,7 @@ return {
 
 					json = { "prettier" },
 					yaml = { "prettier" },
-					markdown = { "prettier" },
+					markdown = { "prettier", "markdownlint-cli2" },
 					dockerfile = { "dockerfmt" },
 				},
 
@@ -89,6 +89,10 @@ return {
 
 					shfmt = {
 						prepend_args = { "-i", "2" },
+					},
+
+					["markdownlint-cli2"] = {
+						prepend_args = require("harsha.tools.markdownlint_config"),
 					},
 
 					stylua = {

@@ -1,0 +1,6 @@
+---
+config:
+    # Disable line-length limit
+    MD013: false
+    # Allow inline HTML
+    MD033: false
