@@ -21,12 +21,18 @@ return {
 			conform.setup({
 
 				formatters_by_ft = {
+					gotmpl = { "gotmplfmt" },
 
 					javascript = prettier,
 					typescript = prettier,
 					javascriptreact = prettier,
 					typescriptreact = prettier,
-					html = prettier,
+					html = function (bufnr)
+                        if vim.bo[bufnr].filetype == "html.gotmpl" then
+                            return {}
+                        end
+                        return prettier
+                    end,
 					css = prettier,
 					scss = prettier,
 
@@ -56,6 +62,7 @@ return {
 				},
 
 				formatters = {
+
 					prettierd = {
 						env = {
 							PRETTIERD_DEFAULT_CONFIG = fallback_prettier,
@@ -97,6 +104,11 @@ return {
 
 					stylua = {
 						prepend_args = { "--column-width", "120", "--line-endings=Unix" },
+					},
+					gotmplfmt = {
+						command = "gotmplfmt",
+						args = { "-w", "$FILENAME" },
+						stdin = false,
 					},
 				},
 			})

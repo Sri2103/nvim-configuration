@@ -34,9 +34,19 @@ vim.filetype.add({
 	extension = {
 		mmd = "mermaid",
 		mermaid = "mermaid",
+		gohtml = "html.gotmpl",
+		gotmpl = "html.gotmpl",
 	},
 })
-
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "html.gotmpl",
+	callback = function(args)
+		-- Start Tree-sitter using the "gotmpl" parser for {{ ... }} directives
+		vim.treesitter.start(args.buf, "gotmpl")
+		-- Re-enable Vim's built-in HTML syntax highlighting for the HTML tags/attributes
+		vim.bo[args.buf].syntax = "html"
+	end,
+})
 local linter_configs = {
 	golangcilint = { ".golangci.yml", ".golangci.yaml", ".golangci.toml", ".golangci.json" },
 	eslint_d = {

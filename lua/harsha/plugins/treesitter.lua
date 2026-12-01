@@ -16,11 +16,33 @@ return {
 				indent = { enable = true },
 
 				ensure_installed = {
-					"json", "javascript", "typescript", "tsx", "go", "yaml",
-					"html", "css", "python", "http", "prisma", "markdown",
-					"markdown_inline", "svelte", "graphql", "bash", "lua",
-					"vim", "dockerfile", "gitignore", "query", "vimdoc",
-					"c", "java", "rust", "ron",
+					"json",
+					"javascript",
+					"typescript",
+					"tsx",
+					"go",
+					"yaml",
+					"html",
+					"css",
+					"python",
+					"http",
+					"prisma",
+					"markdown",
+					"markdown_inline",
+					"svelte",
+					"graphql",
+					"bash",
+					"lua",
+					"vim",
+					"dockerfile",
+					"gitignore",
+					"query",
+					"vimdoc",
+					"c",
+					"java",
+					"rust",
+					"ron",
+					"gotmpl",
 				},
 				incremental_selection = {
 					enable = true,
@@ -42,8 +64,8 @@ return {
 		config = function()
 			require("nvim-ts-autotag").setup({
 				opts = {
-					enable_close = true,           -- Auto-close tags
-					enable_rename = true,          -- Auto-rename pairs
+					enable_close = true, -- Auto-close tags
+					enable_rename = true, -- Auto-rename pairs
 					enable_close_on_slash = false, -- Disable auto-close on trailing `</`
 				},
 				per_filetype = {
@@ -57,15 +79,15 @@ return {
 			})
 		end,
 	},
-    {
-        "stevearc/aerial.nvim",
-        dependencies = {
-            "nvim-treesitter/nvim-treesitter",
-            "nvim-tree/nvim-web-devicons"
-        },
-        config = function()
-            require("aerial").setup({})
-            require("telescope").load_extension('aerial')
-        end
-    }
+	{
+		"stevearc/aerial.nvim",
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons",
+		},
+		config = function()
+			require("aerial").setup({})
+			require("telescope").load_extension("aerial")
+		end,
+	},
 }
