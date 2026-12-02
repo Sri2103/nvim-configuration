@@ -55,9 +55,9 @@ return {
 					dockerfile = { "dockerfmt" },
 
 					-- infrastructure
-					terraform = { "terraform", "terraform" },
-
-					tf = { "terraform", "terraform" },
+					terraform = { "terraform_fmt", "terraformls" },
+					["terraform_vars"] = { "terraform_fmt" },
+					tf = { "terraform_fmt", "terraformls" },
 				},
 
 				format_on_save = {
