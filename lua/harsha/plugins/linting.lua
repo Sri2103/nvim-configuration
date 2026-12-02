@@ -24,6 +24,8 @@ return {
 			yaml = { "yamllint" },
 			markdown = { "markdownlint-cli2" },
 			dockerfile = { "hadolint" },
+			terraform = { "tflint" },
+			tf = { "tflint" },
 		}
 
 		lint.linters.luacheck.args = {

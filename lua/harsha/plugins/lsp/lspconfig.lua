@@ -123,6 +123,9 @@ return {
 
 		vim.lsp.enable("gopls")
 
+		-- terraform
+		vim.lsp.enable("terraformls")
+
 		-- vim.lsp.config("golangci_lint_ls", {
 		-- 	cmd = { "golangci-lint-langserver" },
 		-- 	root_markers = { ".git", "go.mod" },

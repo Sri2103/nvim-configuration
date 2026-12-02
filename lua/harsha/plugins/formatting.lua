@@ -27,12 +27,12 @@ return {
 					typescript = prettier,
 					javascriptreact = prettier,
 					typescriptreact = prettier,
-					html = function (bufnr)
-                        if vim.bo[bufnr].filetype == "html.gotmpl" then
-                            return {}
-                        end
-                        return prettier
-                    end,
+					html = function(bufnr)
+						if vim.bo[bufnr].filetype == "html.gotmpl" then
+							return {}
+						end
+						return prettier
+					end,
 					css = prettier,
 					scss = prettier,
 
@@ -53,6 +53,11 @@ return {
 					yaml = { "prettier" },
 					markdown = { "prettier", "markdownlint-cli2" },
 					dockerfile = { "dockerfmt" },
+
+					-- infrastructure
+					terraform = { "terraform", "terraform" },
+
+					tf = { "terraform", "terraform" },
 				},
 
 				format_on_save = {
